@@ -1,0 +1,29 @@
+@font-face { font-family: "Reels Display"; src: url(display.woff2) format("woff2"); font-weight: 600 800; font-display: swap }
+@font-face { font-family: "Reels Body"; src: url(body.woff2) format("woff2"); font-weight: 400 600; font-display: swap }
+@font-face { font-family: "Reels Mono"; src: url(mono.woff2) format("woff2"); font-weight: 500; font-display: swap }
+/* Layout: one narrow column like a printed broadside: emblem, statement, then the two legal documents. */
+:root {
+  --parchment: #f3e8cf; --sheet: #fbf5e6; --ink: #22190f; --muted: #6b5a45; --seal: #a3322a; --rule: #d9c7a2;
+  --display: "Reels Display", Georgia, serif; --body: "Reels Body", Georgia, serif; --mono: "Reels Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --parchment: #17120c; --sheet: #211a12; --ink: #efe4cc; --muted: #b8a587; --seal: #e07a6f; --rule: #3d3122; color-scheme: dark } }
+:root[data-theme="dark"] { --parchment: #17120c; --sheet: #211a12; --ink: #efe4cc; --muted: #b8a587; --seal: #e07a6f; --rule: #3d3122; color-scheme: dark }
+body { background: var(--parchment); color: var(--ink); font: 17px/1.65 var(--body); }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+header { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+header img { width: 96px; height: 96px; border-radius: 50%; }
+h1 { font: 800 clamp(2rem, 6vw, 2.8rem)/1.05 var(--display); margin: 0; text-wrap: balance; }
+.tag { font: 500 .75rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--seal); margin: 0 0 6px; }
+.lead { margin: 0; font-size: 1.1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 10px 20px; font: 500 .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+nav a, a { color: var(--seal); }
+section { background: var(--sheet); border: 1px solid var(--rule); padding: 28px clamp(18px, 4vw, 36px); min-width: 0; }
+h2 { font: 600 1.6rem/1.2 var(--display); margin: 0 0 4px; }
+h3 { font: 600 1.05rem var(--body); margin: 22px 0 4px; }
+.date { font: 500 .75rem var(--mono); color: var(--muted); margin: 0 0 12px; }
+p, li { max-width: 65ch; }
+ul { padding-left: 1.2em; margin: 6px 0; }
+footer { font: 500 .75rem var(--mono); color: var(--muted); }
+a:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }

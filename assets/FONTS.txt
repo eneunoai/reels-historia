@@ -1,0 +1,3 @@
+display.woff2, body.woff2 and mono.woff2 are renamed, subsetted versions of Fraunces, Source Serif 4 and
+IBM Plex Mono, all licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Copyright notices are kept inside each file. Characters included: basic Latin plus Spanish accents.
